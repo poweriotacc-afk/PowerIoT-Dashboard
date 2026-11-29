@@ -390,12 +390,19 @@ function parseSchedule(msg){
  }
 }
 function requestSchedules(){
+ // Always redraw the last known complete schedule first. Never show a blank
+ // schedule list while waiting for the new MQTT snapshot to arrive.
+ renderSets();
+ restoreScheduleDetail();
  if(client&&client.connected){
-  // Keep the displayed schedule untouched until the complete MQTT response arrives.
-  // A new REQUEST resets only the hidden staging buffer.
+  // Keep the currently displayed schedule untouched until the complete MQTT
+  // response arrives. Incoming records are staged separately in memory.
   clearTimeout(scheduleRequestTimer);
   incomingSchedule=emptySchedule();
-  scheduleRequestTimer=setTimeout(()=>{incomingSchedule=null;log('Schedule sync timed out; showing cached data')},15000);
+  scheduleRequestTimer=setTimeout(()=>{
+   incomingSchedule=null;
+   log('Schedule sync timed out; keeping the last displayed schedule');
+  },15000);
   send(TOPIC_SCHEDULE,'REQUEST');
  }
 }
