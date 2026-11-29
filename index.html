@@ -294,16 +294,6 @@ window.addEventListener('popstate',event=>{
  if(event.state?.poweriotPage){restoreHistoryPage(event.state)}
  else if(sessionValid()){historyRestoring=true;showPage('dashboardPage');historyRestoring=false}
 });
-document.addEventListener('click',event=>{
- const back=event.target.closest('.back-btn');
- if(!back||!sessionValid())return;
- if(appNavigationDepth>0){
-   event.preventDefault();
-   event.stopImmediatePropagation();
-   history.back();
- }
-},true);
-
 function openSchedules(){document.querySelectorAll('.dropdown').forEach(x=>x.classList.remove('show'));showPage('schedulePage');requestSchedules();}
 function showDeviceInfo(){document.querySelectorAll('.dropdown').forEach(x=>x.classList.remove('show'));alert('PowerIoT Remote Dashboard\n\nRemote connection: HiveMQ Cloud MQTT\nDevice: PowerIoT ESP32\nTopics: poweriot/device01/...')}
 function send(topic,value){if(!client||!client.connected){log('ERROR: MQTT not connected');return}client.publish(topic,value,{qos:0});log('TX '+topic+' → '+value)}
