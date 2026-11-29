@@ -1,13 +1,27 @@
 
 {
   "id": "./app.html",
-  "name": "PowerIoT",
+  "name": "PowerIoT Smart Energy Manager",
   "short_name": "PowerIoT",
-  "description": "PowerIoT Smart Solar-Grid Dashboard",
+  "description": "Smart Solar-Grid Monitoring and Management",
   "start_url": "./app.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#10233f",
-  "theme_color": "#10233f"
+  "theme_color": "#10233f",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }
