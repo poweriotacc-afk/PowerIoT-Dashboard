@@ -7,169 +7,34 @@
 <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
 <script>if(localStorage.getItem('darkMode')==='1')document.documentElement.classList.add('dark-mode');</script>
 <style>
-:root{--bg:#f2f4f7;--card:#fff;--txt:#333;--txt-bold:#111;--txt-muted:#666;--border:#ccc;--status-bg:#f8f9fa;}
-html.dark-mode{--bg:#121212;--card:#1e1e1e;--txt:#e0e0e0;--txt-bold:#fff;--txt-muted:#aaa;--border:#444;--status-bg:#2a2a2a;}
-*{box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:var(--bg);margin:0;padding:15px;color:var(--txt);transition:.3s}
-.container{max-width:900px;margin:auto}
-.card{background:var(--card);padding:20px;margin-bottom:15px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.08);transition:.3s}
-h1,h2,h3{margin-top:0;color:var(--txt-bold)}
-button{padding:12px 18px;border:0;border-radius:8px;margin:4px;cursor:pointer;font-size:15px;font-weight:bold;transition:.2s}
-.btn{background:#1976d2;color:white}.btn:hover{background:#115293}.danger{background:#d32f2f;color:white}.danger:hover{background:#9a0007}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-.value{font-size:25px;font-weight:bold;color:#1976d2}.small{color:var(--txt-muted);font-size:14px;text-transform:uppercase;letter-spacing:.5px}
-input,select{padding:11px;margin:5px 0;border:1px solid var(--border);border-radius:7px;font-size:15px;background:var(--card);color:var(--txt);box-sizing:border-box}a{text-decoration:none;color:inherit}
-table{width:100%;border-collapse:collapse}td,th{padding:12px;border-bottom:1px solid var(--border);text-align:left}th{background:rgba(128,128,128,.05)}
-.header-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;position:relative}.header-left{display:flex;align-items:center;gap:10px}
-.back-btn{font-size:30px;color:var(--txt-bold);text-decoration:none;display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;transition:.2s;background:none;border:none;cursor:pointer}
-.back-btn:hover{background:rgba(128,128,128,.1)}.settings-btn{font-size:24px;background:none;border:none;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;color:var(--txt-bold)}
-.settings-btn:hover{background:rgba(128,128,128,.1)}.dropdown{position:absolute;right:0;top:45px;background:var(--card);border:1px solid var(--border);box-shadow:0 8px 16px rgba(0,0,0,.15);border-radius:8px;display:none;flex-direction:column;min-width:210px;z-index:100;overflow:hidden}.dropdown.show{display:flex}.dropdown a{padding:14px 16px;color:var(--txt);border-bottom:1px solid var(--border);font-size:15px;font-weight:bold;cursor:pointer}.dropdown a:hover{background:rgba(128,128,128,.08)}.dropdown a:last-child{border-bottom:none}
-.status-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.status-item{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;background:var(--status-bg)}.status-item-full{grid-column:span 2}
-.status-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0}.dot-on{background:#388e3c;box-shadow:0 0 8px #388e3c}.dot-off{background:#bdbdbd}.dot-grid{background:#1976d2;box-shadow:0 0 8px #1976d2}.dot-solar{background:#f57c00;box-shadow:0 0 8px #f57c00}.dot-manual{background:#757575;box-shadow:0 0 6px #757575}.dot-auto{background:#7b1fa2;box-shadow:0 0 8px #7b1fa2}.dot-sched-on{background:#00796b;box-shadow:0 0 8px #00796b}.dot-event-active{background:#388e3c;box-shadow:0 0 8px #388e3c}.dot-event-inactive{background:#bdbdbd}
-.status-info{display:flex;flex-direction:column}.status-name{font-size:12px;color:var(--txt-muted);text-transform:uppercase;letter-spacing:.5px}.status-val{font-size:16px;font-weight:bold;color:var(--txt-bold)}
-.switch-row{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--border)}.switch-row:last-child{border-bottom:none}.switch-label{font-size:16px;font-weight:bold;color:var(--txt-bold)}.switch{position:relative;display:inline-block;width:110px;height:34px}.switch input{opacity:0;width:0;height:0}
-.slider{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background:#ccc;transition:.3s;border-radius:34px;display:flex;align-items:center;justify-content:space-between;padding:0 12px}.slider:before{position:absolute;content:"";height:26px;width:48px;left:4px;bottom:4px;background:white;transition:.3s;border-radius:20px;box-shadow:0 2px 4px rgba(0,0,0,.2)}.slider-text-left,.slider-text-right{font-size:10px;font-weight:bold;color:white;z-index:1;pointer-events:none;text-transform:uppercase}
-input:checked+.slider-sys{background:#388e3c}input:checked+.slider-sys:before{transform:translateX(54px)}.slider-src{background:#1976d2}input:checked+.slider-src{background:#f57c00}input:checked+.slider-src:before{transform:translateX(54px)}input:checked+.slider-mode{background:#7b1fa2}input:checked+.slider-mode:before{transform:translateX(54px)}input:checked+.slider-sched{background:#00796b}input:checked+.slider-sched:before{transform:translateX(54px)}input:checked+.slider-set{background:#388e3c}input:checked+.slider-set:before{transform:translateX(54px)}.disabled-switch{opacity:.5;pointer-events:none}
-.set-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:15px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;transition:.3s}.set-card.active-set{border:2px solid #388e3c;box-shadow:0 0 10px rgba(56,142,60,.2)}.set-info{flex:1;min-width:150px}.set-name{font-size:17px;font-weight:bold;color:var(--txt-bold);margin-bottom:4px}.set-meta{font-size:13px;color:var(--txt-muted)}.set-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.timer-actions{display:flex;gap:6px;flex-wrap:wrap}
-.log{background:#111827;color:#d1fae5;padding:15px;border-radius:10px;height:150px;overflow-y:auto;font-family:monospace;font-size:12px}
-.connection-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}.connection{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:bold}.connection-dot{width:10px;height:10px;border-radius:50%;background:#d32f2f}.connection.connected .connection-dot{background:#388e3c;box-shadow:0 0 7px #388e3c}
-.schedule-note{color:var(--txt-muted);font-size:14px;margin-top:0}.hidden{display:none!important}
-.login-form .input-group{width:100%;margin-bottom:12px}.login-form input[type=text],.login-form input[type=password],.login-form input[type=time]{width:100%;padding:12px 14px;margin:0;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--txt)}
-
-/* LOGIN - MATCH ESP32 WEB SERVER */
+<style>:root {  --bg: #f2f4f7; --card: #ffffff; --txt: #333333; --txt-bold: #111111;  --txt-muted: #666666; --border: #cccccc; --status-bg: #f8f9fa;  --err-bg: #fdecea; --err-txt: #c62828; --err-border: #f5c6cb;}html.dark-mode {  --bg: #121212; --card: #1e1e1e; --txt: #e0e0e0; --txt-bold: #ffffff;  --txt-muted: #aaaaaa; --border: #444444; --status-bg: #2a2a2a;  --err-bg: #3b1a1a; --err-txt: #ff6b6b; --err-border: #5c2a2a;}body{font-family:Arial,sans-serif;background:var(--bg);margin:0;padding:15px;color:var(--txt);transition:0.3s;}.container{max-width:900px;margin:auto;}.card{background:var(--card);padding:20px;margin-bottom:15px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.08);transition:0.3s;}h1,h2,h3{margin-top:0;color:var(--txt-bold);}button{padding:12px 18px;border:0;border-radius:8px;margin:4px;cursor:pointer;font-size:15px;font-weight:bold;transition:0.2s;}.btn{background:#1976d2;color:white;}.btn:hover{background:#115293;}.danger{background:#d32f2f;color:white;}.danger:hover{background:#9a0007;}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;}.value{font-size:25px;font-weight:bold;color:#1976d2;}.small{color:var(--txt-muted);font-size:14px;text-transform:uppercase;letter-spacing:0.5px;}input,select{padding:11px;margin:5px 0;border:1px solid var(--border);border-radius:7px;font-size:15px;background:var(--card);color:var(--txt);box-sizing:border-box;}a{text-decoration:none;}table{width:100%;border-collapse:collapse;}td,th{padding:12px;border-bottom:1px solid var(--border);text-align:left;}th{background:rgba(128,128,128,0.05);}.login-form .input-group { width: 100%; margin-bottom: 12px; box-sizing: border-box; }.login-form input[type='text'], .login-form input[type='password'], .login-form input[type='time'] {  width: 100%; box-sizing: border-box; padding: 12px 14px; margin: 0;   border: 1px solid var(--border); border-radius: 8px; font-size: 15px;   background: var(--card); color: var(--txt); outline: none; transition: border-color 0.2s;}.login-form input:focus { border-color: #1976d2; }.password-container { position: relative; width: 100%; box-sizing: border-box; }.password-container input { padding-right: 45px !important; }.eye-icon {   position: absolute; right: 10px; top: 50%; transform: translateY(-50%);   cursor: pointer; color: var(--txt-muted); display: flex; align-items: center;   justify-content: center; width: 30px; height: 30px; user-select: none; transition: color 0.2s;}.eye-icon svg { width: 22px; height: 22px; fill: currentColor; }.eye-icon:hover { color: #1976d2; }.error-msg { margin: 10px 0 0 0; padding: 10px 14px; border-radius: 8px; background: var(--err-bg); color: var(--err-txt); border: 1px solid var(--err-border); font-size: 14px; font-weight: bold; text-align: center; min-height: 42px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; visibility: hidden; opacity: 0; transition: opacity 0.2s; }.error-visible { visibility: visible; opacity: 1; animation: shake 0.35s ease-in-out; }@keyframes shake { 0%{transform:translateX(0);} 25%{transform:translateX(-6px);} 50%{transform:translateX(6px);} 75%{transform:translateX(-4px);} 100%{transform:translateX(0);}}.header-row { display:flex; justify-content:space-between; align-items:center; margin-bottom: 15px; position:relative; }.header-left { display:flex; align-items:center; gap:10px; }.back-btn {   font-size:30px; color:var(--txt-bold); text-decoration:none;   display:flex; align-items:center; justify-content:center;   width:48px; height:48px; border-radius:50%; transition:0.2s;   background:none; border:none; cursor:pointer; }.back-btn:hover { background: rgba(128,128,128,0.1); }.settings-btn { font-size:24px; background:none; border:none; cursor:pointer; padding:0; display:flex; align-items:center; justify-content:center; width:40px; height:40px; border-radius:50%; transition:0.2s; color:var(--txt-bold); }.settings-btn:hover { background: rgba(128,128,128,0.1); }.dropdown { position:absolute; right:0; top:45px; background:var(--card); border:1px solid var(--border); box-shadow:0 8px 16px rgba(0,0,0,0.15); border-radius:8px; display:none; flex-direction:column; min-width:200px; z-index:100; overflow:hidden; }.dropdown.show { display:flex; }.dropdown a { padding:14px 16px; color:var(--txt); text-decoration:none; border-bottom:1px solid var(--border); font-size:15px; font-weight:bold; cursor:pointer; }.dropdown a:hover { background:rgba(128,128,128,0.08); }.dropdown a:last-child { border-bottom:none; }.status-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;}.status-item{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;background:var(--status-bg);}.status-item-full{grid-column:span 2;}.status-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0;}.dot-on{background:#388e3c;box-shadow:0 0 8px #388e3c;}.dot-off{background:#bdbdbd;box-shadow:none;}.dot-grid{background:#1976d2;box-shadow:0 0 8px #1976d2;}.dot-solar{background:#f57c00;box-shadow:0 0 8px #f57c00;}.dot-manual{background:#757575;box-shadow:0 0 6px #757575;}.dot-auto{background:#7b1fa2;box-shadow:0 0 8px #7b1fa2;}.dot-sched-on{background:#00796b;box-shadow:0 0 8px #00796b;}.dot-event-active{background:#388e3c;box-shadow:0 0 8px #388e3c;}.dot-event-inactive{background:#bdbdbd;box-shadow:none;}.status-info{display:flex;flex-direction:column;}.status-name{font-size:12px;color:var(--txt-muted);text-transform:uppercase;letter-spacing:0.5px;}.status-val{font-size:16px;font-weight:bold;color:var(--txt-bold);}.switch-row{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--border);}.switch-row:last-child{border-bottom:none;}.switch-label{font-size:16px;font-weight:bold;color:var(--txt-bold);}.switch{position:relative;display:inline-block;width:110px;height:34px;}.switch input{opacity:0;width:0;height:0;}.slider{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background-color:#ccc;transition:.3s;border-radius:34px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;box-sizing:border-box;}.slider:before{position:absolute;content:'';height:26px;width:48px;left:4px;bottom:4px;background-color:white;transition:.3s;border-radius:20px;box-shadow:0 2px 4px rgba(0,0,0,0.2);}.slider-text-left, .slider-text-right{font-size:10px;font-weight:bold;color:white;z-index:1;pointer-events:none;text-transform:uppercase;}input:checked + .slider-sys{background-color:#388e3c;}input:checked + .slider-sys:before{transform:translateX(54px);}.slider-src{background-color:#1976d2;}input:checked + .slider-src{background-color:#f57c00;}input:checked + .slider-src:before{transform:translateX(54px);}input:checked + .slider-mode{background-color:#7b1fa2;}input:checked + .slider-mode:before{transform:translateX(54px);}input:checked + .slider-sched{background-color:#00796b;}input:checked + .slider-sched:before{transform:translateX(54px);}input:checked + .slider-set{background-color:#388e3c;}input:checked + .slider-set:before{transform:translateX(54px);}.disabled-switch{opacity:0.5;pointer-events:none;}.set-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:15px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;transition:0.3s;}.set-card.active-set{border:2px solid #388e3c;box-shadow:0 0 10px rgba(56,142,60,0.2);}.set-info{flex:1;min-width:150px;}.set-name{font-size:17px;font-weight:bold;color:var(--txt-bold);margin-bottom:4px;}.set-meta{font-size:13px;color:var(--txt-muted);}.set-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap;}.timer-actions{display:flex;gap:6px;flex-wrap:wrap;}
+/* GitHub-only login and secondary-page support; shared dashboard styles above match ESP32. */
 .login-page{min-height:calc(100vh - 30px);display:flex;align-items:flex-start;justify-content:center;padding-top:50px}
 .login-card{width:100%;max-width:380px;padding:25px;box-sizing:border-box}
-.login-title{text-align:center;margin-bottom:5px}.login-subtitle{text-align:center;color:var(--txt-muted);margin-bottom:20px;font-weight:normal}
+.login-title{text-align:center;margin-bottom:5px}
+.login-subtitle{text-align:center;color:var(--txt-muted);margin-bottom:20px;font-weight:normal}
 .login-form .input-group{width:100%;margin-bottom:12px;box-sizing:border-box}
-.login-form input[type=text],.login-form input[type=password]{width:100%;box-sizing:border-box;padding:12px 14px;margin:0;border:1px solid var(--border);border-radius:8px;font-size:15px;background:var(--card);color:var(--txt);outline:none;transition:border-color .2s}
-.login-form input:focus{border-color:#1976d2}.password-container{position:relative;width:100%;box-sizing:border-box}.password-container input{padding-right:45px!important}
-.eye-icon{position:absolute;right:10px;top:50%;transform:translateY(-50%);cursor:pointer;color:var(--txt-muted);display:flex;align-items:center;justify-content:center;width:30px;height:30px;user-select:none;transition:color .2s}.eye-icon svg{width:22px;height:22px;fill:currentColor}.eye-icon:hover{color:#1976d2}
-.login-error{margin:10px 0 0;padding:10px 14px;border-radius:8px;background:#fdecea;color:#c62828;border:1px solid #f5c6cb;font-size:14px;font-weight:bold;text-align:center;min-height:42px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;visibility:hidden;opacity:0;transition:opacity .2s}.login-error.visible{visibility:visible;opacity:1;animation:shake .35s ease-in-out}
-html.dark-mode .login-error{background:#3b1a1a;color:#ff6b6b;border-color:#5c2a2a}@keyframes shake{0%{transform:translateX(0)}25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}100%{transform:translateX(0)}}
-.login-button{width:100%;margin-top:15px;margin-left:0;margin-right:0;padding:12px}.login-note{text-align:center;color:var(--txt-muted);font-size:12px;margin-top:14px}
-
-/* RENAME SET PAGE - KEEP SAME ESP32-STYLE FORM WIDTH ON PC AND MOBILE */
+.login-form input[type=text],.login-form input[type=password],.login-form input[type=time]{width:100%;box-sizing:border-box;padding:12px 14px;margin:0;border:1px solid var(--border);border-radius:8px;font-size:15px;background:var(--card);color:var(--txt);outline:none;transition:border-color .2s}
+.login-form input:focus{border-color:#1976d2}
+.password-container{position:relative;width:100%;box-sizing:border-box}
+.password-container input{padding-right:45px!important}
+.eye-icon{position:absolute;right:10px;top:50%;transform:translateY(-50%);cursor:pointer;color:var(--txt-muted);display:flex;align-items:center;justify-content:center;width:30px;height:30px;user-select:none;transition:color .2s}
+.eye-icon svg{width:22px;height:22px;fill:currentColor}
+.eye-icon:hover{color:#1976d2}
+.login-error{margin:10px 0 0;padding:10px 14px;border-radius:8px;background:var(--err-bg);color:var(--err-txt);border:1px solid var(--err-border);font-size:14px;font-weight:bold;text-align:center;min-height:42px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;visibility:hidden;opacity:0;transition:opacity .2s}
+.login-error.visible{visibility:visible;opacity:1;animation:shake .35s ease-in-out}
+.login-button{width:100%;margin-top:15px;margin-left:0;margin-right:0;padding:12px}
+.login-note{text-align:center;color:var(--txt-muted);font-size:12px;margin-top:14px}
 #renameSetPage .login-form{width:100%;max-width:380px;margin:0 auto}
 #renameSetPage .login-button{display:block;width:100%}
 #renameSetInput{width:100%;box-sizing:border-box}
-/* EDIT TIMER PAGE - ESP32-STYLE FORM */
 #editTimerPage .edit-timer-form{width:100%;max-width:100%;margin:0 auto}
 #editTimerPage .edit-timer-form .input-group{width:100%;margin-bottom:12px}
 #editTimerPage .edit-timer-form input[type=time],#editTimerPage .edit-timer-form select{width:100%;box-sizing:border-box;padding:12px 14px;margin:0;border:1px solid var(--border);border-radius:8px;font-size:15px;background:var(--card);color:var(--txt);outline:none}
 #editTimerPage .edit-actions{display:flex;gap:18px;flex-wrap:wrap;margin-top:8px}
 #editTimerPage .edit-actions button{margin:0}
-@media(max-width:430px){#editTimerPage .edit-actions{gap:12px}#editTimerPage .edit-actions button{flex:1 1 140px}}
-
-/* RESPONSIVE LAYOUT - SAME POSITIONING ON PC AND MOBILE */
-.status-grid{grid-template-columns:1fr 1fr}
-.status-item-full{grid-column:span 2}
-.switch{width:110px;height:34px;flex:0 0 110px}
-.switch-label{font-size:16px}
-.set-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px}
-.set-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:nowrap;gap:6px}
-@media(max-width:650px){
-  body{padding:10px}
-  /* Schedule Sets: keep the set information on top and move all controls below it */
-  .set-card{display:flex;flex-direction:column;align-items:stretch;gap:12px}
-  .set-info{width:100%;min-width:0}
-  .set-actions{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:center}
-  .set-actions button{width:100%;margin:0;padding:10px 6px;font-size:13px}
-  .set-actions .switch{grid-column:1 / -1;justify-self:start;margin-top:2px}
-  /* Active Timers: fit the table to the phone screen; no forced 520px width */
-  .table-wrap{overflow:visible;width:100%}
-  .timers-table{width:100%;table-layout:fixed}
-  .timers-table th,.timers-table td{padding:9px 6px;font-size:13px;vertical-align:middle}
-  .timers-table th:nth-child(1),.timers-table td:nth-child(1){width:24%}
-  .timers-table th:nth-child(2),.timers-table td:nth-child(2){width:24%}
-  .timers-table th:nth-child(3),.timers-table td:nth-child(3){width:52%}
-  .timer-actions{justify-content:flex-start;align-items:flex-start;gap:4px;flex-wrap:nowrap}
-  .timers-table td:nth-child(3){vertical-align:top}
-  .timer-actions button{margin:0;padding:8px 7px!important;font-size:11px!important;min-width:0}
-
-  .container{width:100%;max-width:900px;margin:0 auto}
-  .card{padding:20px;margin-bottom:15px}
-  .header-row{margin-bottom:15px}
-  .status-grid{grid-template-columns:1fr 1fr;gap:8px}
-  .status-item{padding:10px 10px;min-width:0}
-  .status-name{font-size:11px}
-  .status-val{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .switch-row{padding:14px 0;gap:10px}
-  .switch-label{font-size:15px;line-height:1.25}
-  .switch{width:105px;height:34px;flex-basis:105px}
-  .slider:before{width:45px}
-  input:checked+.slider-sys:before,input:checked+.slider-src:before,input:checked+.slider-mode:before,input:checked+.slider-sched:before,input:checked+.slider-set:before{transform:translateX(52px)}
-  .set-card{grid-template-columns:minmax(0,1fr) auto;padding:15px}
-  .set-actions{justify-content:flex-end;gap:4px}
-  .set-actions button{margin:2px;padding:10px 12px;font-size:14px}
-  .dropdown{right:0;min-width:210px}
-  /* overridden above for Active Timers */
-}
-@media(max-width:430px){
-  .switch-label{font-size:14px}
-  .switch{width:100px;flex-basis:100px}
-  .slider:before{width:43px}
-  input:checked+.slider-sys:before,input:checked+.slider-src:before,input:checked+.slider-mode:before,input:checked+.slider-sched:before,input:checked+.slider-set:before{transform:translateX(49px)}
-  .status-item{padding:9px 8px}
-  .status-val{font-size:14px}
-  .set-card{grid-template-columns:1fr;}
-  .set-actions{justify-content:flex-start;flex-wrap:wrap}
-}
-
-/* ESP32 MOBILE LAYOUT MATCH — SCHEDULE SETS AND ACTIVE TIMERS */
-@media (max-width:650px){
-  #schedulePage .set-card{
-    display:flex!important;flex-direction:column!important;align-items:stretch!important;
-    gap:13px!important;padding:14px!important;margin-bottom:10px!important;
-    border:1px solid var(--border);border-radius:10px;
-  }
-  #schedulePage .set-info{width:100%!important;min-width:0!important;flex:auto!important}
-  #schedulePage .set-name{font-size:17px!important;margin-bottom:4px!important}
-  #schedulePage .set-meta{font-size:13px!important}
-  #schedulePage .set-actions{
-    display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;
-    justify-content:flex-start!important;align-items:center!important;
-    width:100%!important;gap:8px 12px!important;
-  }
-  #schedulePage .set-actions button{
-    width:auto!important;flex:none!important;margin:0!important;
-    padding:9px 12px!important;font-size:12px!important;
-    font-weight:bold!important;line-height:1.1!important;border-radius:8px!important;
-    min-height:34px!important;
-  }
-  #schedulePage .set-actions .switch{
-    flex:0 0 96px!important;width:96px!important;height:34px!important;
-    margin:0!important;margin-top:0!important;
-    grid-column:auto!important;
-    /* Put the selector below the three action buttons */
-  }
-  #schedulePage .set-actions::before{content:'';flex-basis:100%;height:0;order:1}
-  #schedulePage .set-actions .switch{order:2}
-  #schedulePage .set-actions button{order:0}
-  #setViewPage .table-wrap{width:100%!important;overflow-x:auto!important}
-  #setViewPage .timers-table{width:100%!important;table-layout:fixed!important;border-collapse:collapse!important}
-  #setViewPage .timers-table th,#setViewPage .timers-table td{
-    padding:15px 10px!important;font-size:14px!important;
-    text-align:left!important;vertical-align:middle!important;
-  }
-  #setViewPage .timers-table th:nth-child(1),#setViewPage .timers-table td:nth-child(1){width:22%!important}
-  #setViewPage .timers-table th:nth-child(2),#setViewPage .timers-table td:nth-child(2){width:25%!important}
-  #setViewPage .timers-table th:nth-child(3),#setViewPage .timers-table td:nth-child(3){width:53%!important}
-  #setViewPage .timer-actions{display:flex!important;flex-wrap:nowrap!important;gap:10px!important;justify-content:flex-start!important;align-items:center!important}
-  #setViewPage .timer-actions button{
-    flex:0 0 auto!important;margin:0!important;padding:9px 10px!important;
-    font-size:11px!important;line-height:1.1!important;min-width:0!important;
-    border-radius:8px!important;
-  }
-}
-@media (max-width:380px){
-  #setViewPage .timers-table th,#setViewPage .timers-table td{padding:13px 7px!important;font-size:13px!important}
-  #setViewPage .timer-actions{gap:7px!important}
-  #setViewPage .timer-actions button{padding:9px 8px!important;font-size:10px!important}
-}
-
-/* Match ESP32 screenshots: full-width forms, header gear and buttons */
-#credentialsPage .header-row, #renameSetPage .header-row{margin-bottom:28px}
-#credentialsPage .card, #renameSetPage .card{padding:20px}
+#credentialsPage .header-row,#renameSetPage .header-row{margin-bottom:28px}
+#credentialsPage .card,#renameSetPage .card{padding:20px}
 #credentialsPage .card h2{font-size:24px;margin:0 0 22px}
 #credentialsPage .credentials-form,#renameSetPage .rename-form{width:100%;max-width:none;margin:0}
 #credentialsPage .credentials-form .input-group{margin-bottom:12px}
@@ -178,69 +43,13 @@ html.dark-mode .login-error{background:#3b1a1a;color:#ff6b6b;border-color:#5c2a2
 #renameSetPage .form-title{display:block;font-size:16px;font-weight:bold;margin-bottom:6px;color:var(--txt)}
 #credentialsPage .login-error:not(.visible),#renameSetPage .login-error:not(.visible){display:none}
 #credentialsPage .header-row .settings-btn{margin-left:auto}
-@media(max-width:650px){#credentialsPage .card h2{font-size:23px}}
-
-
-/* POWERIOT MOBILE DASHBOARD OVERRIDES — layout only */
-html { -webkit-text-size-adjust: 100%; }
-body { width: 100%; min-width: 320px; overflow-x: hidden; }
-.container { width: 100%; max-width: 900px; margin: 0 auto; }
-@media (max-width: 650px) {
-  body { padding: 8px; }
-  .container { width: 100%; max-width: 100%; }
-  .card { width: 100%; padding: 14px; margin-bottom: 12px; border-radius: 10px; }
-  .header-row { gap: 8px; align-items: center; }
-  .header-row h1, .header-left h1 { font-size: 21px !important; line-height: 1.2; overflow-wrap: anywhere; }
-  .header-left { min-width: 0; gap: 5px; }
-  .settings-btn { flex: 0 0 40px; }
-  #dashboardPage .status-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
-  #dashboardPage .status-item { min-width: 0; padding: 9px 8px; gap: 7px; }
-  #dashboardPage .status-item-full { grid-column: 1 / -1; }
-  #dashboardPage .status-name { font-size: 10px; letter-spacing: .25px; }
-  #dashboardPage .status-val { font-size: 14px; white-space: normal; overflow-wrap: anywhere; }
-  #dashboardPage .switch-row { gap: 8px; padding: 12px 0; }
-  #dashboardPage .switch-label { flex: 1 1 auto; min-width: 0; font-size: 14px; line-height: 1.25; }
-  #dashboardPage .switch { flex: 0 0 92px; width: 92px; height: 34px; }
-  #dashboardPage .slider { padding: 0 8px; }
-  #dashboardPage .slider:before { width: 40px; height: 26px; }
-  #dashboardPage input:checked + .slider-sys:before,
-  #dashboardPage input:checked + .slider-src:before,
-  #dashboardPage input:checked + .slider-mode:before,
-  #dashboardPage input:checked + .slider-sched:before { transform: translateX(44px); }
-  #dashboardPage .slider-text-left,
-  #dashboardPage .slider-text-right { font-size: 9px; }
-  #dashboardPage .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; }
-  #dashboardPage .grid > div { min-width: 0; }
-  #dashboardPage .small { font-size: 10px; letter-spacing: .25px; }
-  #dashboardPage .value { font-size: clamp(17px, 5vw, 21px); overflow-wrap: anywhere; }
-  #dashboardPage h2, #schedulePage h2, #setViewPage h2 { font-size: 18px; line-height: 1.25; }
-  button { min-height: 42px; }
-  .set-card { display: flex !important; flex-direction: column; align-items: stretch; gap: 12px; padding: 13px; }
-  .set-info { width: 100%; min-width: 0; }
-  .set-actions { width: 100%; display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 7px; }
-  .set-actions button { margin: 0; padding: 9px 10px !important; font-size: 12px !important; }
-  .set-actions .switch { flex: 0 0 92px; width: 92px; }
-  .table-wrap { width: 100%; overflow-x: auto !important; -webkit-overflow-scrolling: touch; }
-  .timers-table { min-width: 330px; table-layout: auto !important; }
-  .timers-table th, .timers-table td { padding: 9px 7px !important; font-size: 12px !important; }
-  .timer-actions { flex-wrap: nowrap; gap: 6px; }
-  .timer-actions button { padding: 8px 9px !important; font-size: 11px !important; }
-  #editTimerPage .edit-actions { gap: 8px; }
-  #editTimerPage .edit-actions button { flex: 1 1 130px; }
-  #credentialsPage .credentials-form button,
-  #renameSetPage .rename-form button { min-height: 42px; }
-  .log { max-width: 100%; overflow-x: auto; overflow-wrap: anywhere; }
-}
-@media (max-width: 380px) {
-  body { padding: 6px; }
-  .card { padding: 12px; }
-  .header-row h1, .header-left h1 { font-size: 19px !important; }
-  #dashboardPage .status-item { padding: 8px 6px; }
-  #dashboardPage .status-val { font-size: 13px; }
-  #dashboardPage .switch-label { font-size: 13px; }
-  #dashboardPage .grid { gap: 12px 7px; }
-  #dashboardPage .value { font-size: 17px; }
-}
+.log{background:#111827;color:#d1fae5;padding:15px;border-radius:10px;height:150px;overflow-y:auto;font-family:monospace;font-size:12px}
+.connection-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.connection{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:bold}
+.connection-dot{width:10px;height:10px;border-radius:50%;background:#d32f2f}
+.connection.connected .connection-dot{background:#388e3c;box-shadow:0 0 7px #388e3c}
+.schedule-note{color:var(--txt-muted);font-size:14px;margin-top:0}
+.hidden{display:none!important}
 
 </style>
 </head>
@@ -275,16 +84,16 @@ body { width: 100%; min-width: 320px; overflow-x: hidden; }
     <h1 style="margin:0;">PowerIoT Dashboard</h1>
     <button class="settings-btn" onclick="toggleMenu()">&#9881;</button>
     <div id="settingsMenu" class="dropdown">
+      <a onclick="showDeviceInfo()">Device Connection</a>
       <a onclick="openCredentials()">Device Credentials</a>
       <a onclick="toggleDarkMode()" id="darkModeToggle">Toggle Dark Mode</a>
-      <a onclick="showDeviceInfo()">Device Connection</a>
       <a onclick="remoteLogout()">Logout</a>
     </div>
   </div>
 
   <div class="card"><div class="status-grid">
     <div class="status-item"><div id="dotSystem" class="status-dot dot-off"></div><div class="status-info"><span class="status-name">System</span><span id="systemStatus" class="status-val">OFF</span></div></div>
-    <div class="status-item"><div id="dotSource" class="status-dot dot-grid"></div><div class="status-info"><span class="status-name">Power Source</span><span id="sourceStatus" class="status-val">GRID</span></div></div>
+    <div class="status-item"><div id="dotSource" class="status-dot dot-grid"></div><div class="status-info"><span class="status-name">Primary Source</span><span id="sourceStatus" class="status-val">GRID</span></div></div>
     <div class="status-item"><div id="dotMode" class="status-dot dot-manual"></div><div class="status-info"><span class="status-name">Operation Mode</span><span id="modeStatus" class="status-val">MANUAL</span></div></div>
     <div class="status-item"><div id="dotSchedule" class="status-dot dot-off"></div><div class="status-info"><span class="status-name">Scheduling</span><span id="scheduleStatus" class="status-val">INACTIVE</span></div></div>
     <div class="status-item status-item-full"><div id="dotNext" class="status-dot dot-event-inactive"></div><div class="status-info"><span class="status-name">Next Scheduled Event</span><span id="nextSchedule" class="status-val">--</span></div></div>
@@ -295,7 +104,7 @@ body { width: 100%; min-width: 320px; overflow-x: hidden; }
 
   <div class="card"><h2>Device Controls</h2>
     <div class="switch-row" id="rowSystem"><span class="switch-label">System On/Off</span><label class="switch"><input type="checkbox" id="sysToggle" onchange="toggleControl('system')"><span class="slider slider-sys"><span class="slider-text-left">OFF</span><span class="slider-text-right">ON</span></span></label></div>
-    <div class="switch-row" id="rowSource"><span class="switch-label">Power Source</span><label class="switch"><input type="checkbox" id="srcToggle" onchange="toggleControl('source')"><span class="slider slider-src"><span class="slider-text-left">GRID</span><span class="slider-text-right">SOLAR</span></span></label></div>
+    <div class="switch-row" id="rowSource"><span class="switch-label">Primary Source</span><label class="switch"><input type="checkbox" id="srcToggle" onchange="toggleControl('source')"><span class="slider slider-src"><span class="slider-text-left">GRID</span><span class="slider-text-right">SOLAR</span></span></label></div>
     <div class="switch-row" id="rowMode"><span class="switch-label">Operation Mode</span><label class="switch"><input type="checkbox" id="modeToggle" onchange="toggleControl('mode')"><span class="slider slider-mode"><span class="slider-text-left">MAN</span><span class="slider-text-right">AUTO</span></span></label></div>
     <div class="switch-row"><span class="switch-label">Time Scheduling</span><label class="switch"><input type="checkbox" id="schedToggle" onchange="toggleControl('scheduling')"><span class="slider slider-sched"><span class="slider-text-left">OFF</span><span class="slider-text-right">ON</span></span></label></div>
   </div>
@@ -402,7 +211,7 @@ body { width: 100%; min-width: 320px; overflow-x: hidden; }
   <div class="card"><h2>Active Timers</h2><div class="table-wrap"><table class="timers-table"><thead><tr><th>Time</th><th>Source</th><th>Actions</th></tr></thead><tbody id="timersBody"></tbody></table></div><p id="noTimers" style="text-align:center;color:var(--txt-muted);padding:20px 0;display:none">No timers yet. Add one above.</p></div>
 </section>
 
-<div class="card"><h2>Remote Connection Log</h2><div id="log" class="log"></div></div>
+  <div id="log" class="log" style="display:none"></div>
 </div>
 
 <script>
