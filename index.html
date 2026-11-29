@@ -179,6 +179,69 @@ html.dark-mode .login-error{background:#3b1a1a;color:#ff6b6b;border-color:#5c2a2
 #credentialsPage .login-error:not(.visible),#renameSetPage .login-error:not(.visible){display:none}
 #credentialsPage .header-row .settings-btn{margin-left:auto}
 @media(max-width:650px){#credentialsPage .card h2{font-size:23px}}
+
+
+/* POWERIOT MOBILE DASHBOARD OVERRIDES — layout only */
+html { -webkit-text-size-adjust: 100%; }
+body { width: 100%; min-width: 320px; overflow-x: hidden; }
+.container { width: 100%; max-width: 900px; margin: 0 auto; }
+@media (max-width: 650px) {
+  body { padding: 8px; }
+  .container { width: 100%; max-width: 100%; }
+  .card { width: 100%; padding: 14px; margin-bottom: 12px; border-radius: 10px; }
+  .header-row { gap: 8px; align-items: center; }
+  .header-row h1, .header-left h1 { font-size: 21px !important; line-height: 1.2; overflow-wrap: anywhere; }
+  .header-left { min-width: 0; gap: 5px; }
+  .settings-btn { flex: 0 0 40px; }
+  #dashboardPage .status-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  #dashboardPage .status-item { min-width: 0; padding: 9px 8px; gap: 7px; }
+  #dashboardPage .status-item-full { grid-column: 1 / -1; }
+  #dashboardPage .status-name { font-size: 10px; letter-spacing: .25px; }
+  #dashboardPage .status-val { font-size: 14px; white-space: normal; overflow-wrap: anywhere; }
+  #dashboardPage .switch-row { gap: 8px; padding: 12px 0; }
+  #dashboardPage .switch-label { flex: 1 1 auto; min-width: 0; font-size: 14px; line-height: 1.25; }
+  #dashboardPage .switch { flex: 0 0 92px; width: 92px; height: 34px; }
+  #dashboardPage .slider { padding: 0 8px; }
+  #dashboardPage .slider:before { width: 40px; height: 26px; }
+  #dashboardPage input:checked + .slider-sys:before,
+  #dashboardPage input:checked + .slider-src:before,
+  #dashboardPage input:checked + .slider-mode:before,
+  #dashboardPage input:checked + .slider-sched:before { transform: translateX(44px); }
+  #dashboardPage .slider-text-left,
+  #dashboardPage .slider-text-right { font-size: 9px; }
+  #dashboardPage .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; }
+  #dashboardPage .grid > div { min-width: 0; }
+  #dashboardPage .small { font-size: 10px; letter-spacing: .25px; }
+  #dashboardPage .value { font-size: clamp(17px, 5vw, 21px); overflow-wrap: anywhere; }
+  #dashboardPage h2, #schedulePage h2, #setViewPage h2 { font-size: 18px; line-height: 1.25; }
+  button { min-height: 42px; }
+  .set-card { display: flex !important; flex-direction: column; align-items: stretch; gap: 12px; padding: 13px; }
+  .set-info { width: 100%; min-width: 0; }
+  .set-actions { width: 100%; display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 7px; }
+  .set-actions button { margin: 0; padding: 9px 10px !important; font-size: 12px !important; }
+  .set-actions .switch { flex: 0 0 92px; width: 92px; }
+  .table-wrap { width: 100%; overflow-x: auto !important; -webkit-overflow-scrolling: touch; }
+  .timers-table { min-width: 330px; table-layout: auto !important; }
+  .timers-table th, .timers-table td { padding: 9px 7px !important; font-size: 12px !important; }
+  .timer-actions { flex-wrap: nowrap; gap: 6px; }
+  .timer-actions button { padding: 8px 9px !important; font-size: 11px !important; }
+  #editTimerPage .edit-actions { gap: 8px; }
+  #editTimerPage .edit-actions button { flex: 1 1 130px; }
+  #credentialsPage .credentials-form button,
+  #renameSetPage .rename-form button { min-height: 42px; }
+  .log { max-width: 100%; overflow-x: auto; overflow-wrap: anywhere; }
+}
+@media (max-width: 380px) {
+  body { padding: 6px; }
+  .card { padding: 12px; }
+  .header-row h1, .header-left h1 { font-size: 19px !important; }
+  #dashboardPage .status-item { padding: 8px 6px; }
+  #dashboardPage .status-val { font-size: 13px; }
+  #dashboardPage .switch-label { font-size: 13px; }
+  #dashboardPage .grid { gap: 12px 7px; }
+  #dashboardPage .value { font-size: 17px; }
+}
+
 </style>
 </head>
 <body>
