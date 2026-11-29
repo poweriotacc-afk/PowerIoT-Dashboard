@@ -1,6 +1,5 @@
 
-const CACHE_NAME = "poweriot-app-v1";
-
+const CACHE_NAME = "poweriot-app-v2";
 
 const FILES_TO_CACHE = [
   "./app.html",
@@ -9,7 +8,6 @@ const FILES_TO_CACHE = [
   "./icon-192.png",
   "./icon-512.png"
 ];
-
 
 self.addEventListener("install", event => {
   event.waitUntil(
@@ -24,7 +22,10 @@ self.addEventListener("activate", event => {
     caches.keys().then(keys =>
       Promise.all(
         keys
-          .filter(key => key.startsWith("poweriot-app-") && key !== CACHE_NAME)
+          .filter(key =>
+            key.startsWith("poweriot-app-") &&
+            key !== CACHE_NAME
+          )
           .map(key => caches.delete(key))
       )
     ).then(() => self.clients.claim())
@@ -45,9 +46,10 @@ self.addEventListener("fetch", event => {
     return;
   }
 
-  if (request.method !== "GET" || url.origin !== self.location.origin) {
-    return;
-  }
+  if (
+    request.method !== "GET" ||
+    url.origin !== self.location.origin
+  ) return;
 
   event.respondWith(
     fetch(request)
