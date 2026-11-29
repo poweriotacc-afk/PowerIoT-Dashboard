@@ -1,11 +1,15 @@
 
 const CACHE_NAME = "poweriot-app-v1";
 
+
 const FILES_TO_CACHE = [
   "./app.html",
   "./manifest.json",
-  "./healthcheck.txt"
+  "./healthcheck.txt",
+  "./icon-192.png",
+  "./icon-512.png"
 ];
+
 
 self.addEventListener("install", event => {
   event.waitUntil(
