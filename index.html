@@ -50,7 +50,17 @@
 .connection.connected .connection-dot{background:#388e3c;box-shadow:0 0 7px #388e3c}
 .schedule-note{color:var(--txt-muted);font-size:14px;margin-top:0}
 .hidden{display:none!important}
-
+/* ===== Toggle switch: text ng napiling state ay nasa knob lang ===== */
+.slider-text-left,.slider-text-right{display:none}
+.slider:before{display:flex;align-items:center;justify-content:center;box-sizing:border-box;z-index:1;font-size:11px;font-weight:normal;line-height:1;text-transform:uppercase;color:#8a8a8a}
+.slider-sys:before,.slider-sched:before,.slider-set:before{content:'OFF'}
+.slider-src:before{content:'GRID';color:#2f8cff}
+.slider-mode:before{content:'MAN'}
+input:checked + .slider-sys:before,input:checked + .slider-sched:before,input:checked + .slider-set:before{content:'ON'}
+input:checked + .slider-src:before{content:'SOLAR';color:#ff9800}
+input:checked + .slider-mode:before{content:'AUTO';color:#b043d1}
+input:checked + .slider-sys:before,input:checked + .slider-set:before{color:#2fb344}
+input:checked + .slider-sched:before{color:#00b8a3}
 </style>
 </head>
 <body>
