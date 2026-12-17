@@ -61,6 +61,51 @@ input:checked + .slider-src:before{content:'SOLAR';color:#ff9800}
 input:checked + .slider-mode:before{content:'AUTO';color:#b043d1}
 input:checked + .slider-sys:before,input:checked + .slider-set:before{color:#2fb344}
 input:checked + .slider-sched:before{color:#00b8a3}
+
+/* ===== Design refresh: CSS lang, walang binago sa HTML/JS/functions ===== */
+:root{--bg:#e9eff7;--card:#fff;--border:#d9e2ee;--status-bg:#f2f6fb;--shadow:0 1px 2px rgba(16,42,84,.06),0 10px 28px rgba(16,42,84,.09);--accent:#1976d2;--off-track:#b9c4d2}
+html.dark-mode{--bg:#0b1118;--card:#141c27;--border:#26323f;--status-bg:#1a2432;--shadow:0 1px 2px rgba(0,0,0,.45),0 10px 28px rgba(0,0,0,.35);--off-track:#3b4757}
+body{background:radial-gradient(900px 420px at 50% -140px,rgba(25,118,210,.18),transparent 70%) no-repeat fixed,var(--bg)}
+.container{max-width:760px}
+#dashboardPage>.header-row h1{display:flex;align-items:center;gap:12px;font-size:23px}
+#dashboardPage>.header-row h1::before{content:'\26A1';display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#1976d2,#f57c00);color:#fff;font-size:21px;box-shadow:0 4px 12px rgba(25,118,210,.35)}
+.settings-btn{background:var(--card);border:1px solid var(--border);box-shadow:var(--shadow);width:42px;height:42px}
+.card{border-radius:16px;border:1px solid var(--border);border-top:3px solid var(--accent);box-shadow:var(--shadow)}
+.card:has(#rowSystem){--accent:#00897b}
+.card:has(#gridV){--accent:#1976d2}
+.card:has(#solarV){--accent:#f57c00}
+.card:has(.status-grid){--accent:#7b1fa2}
+.card h2{display:flex;align-items:center;gap:10px;font-size:15px;letter-spacing:.6px;margin-bottom:14px}
+.card h2::before{content:'';width:6px;height:20px;border-radius:3px;background:var(--accent)}
+.status-item{border:1px solid var(--border);border-radius:12px;padding:12px 14px}
+.status-dot{width:14px;height:14px}
+.status-val{font-size:17px}
+.switch-row{padding:12px 0}
+.switch-label{display:flex;align-items:center;font-size:15px}
+.switch-label::before{display:inline-grid;place-items:center;width:34px;height:34px;margin-right:12px;border-radius:10px;background:var(--status-bg);border:1px solid var(--border);font-size:17px}
+#rowSystem .switch-label::before{content:'\26A1'}
+#rowSource .switch-label::before{content:'\1F50C'}
+#rowMode .switch-label::before{content:'\1F39B'}
+.switch-row:has(#schedToggle) .switch-label::before{content:'\23F0'}
+.slider-sys,.slider-mode,.slider-sched,.slider-set{background-color:var(--off-track)}
+.slider{box-shadow:inset 0 1px 4px rgba(0,0,0,.28)}
+.slider:before{box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.grid>div{background:var(--status-bg);border:1px solid var(--border);border-radius:12px;padding:14px}
+.value{color:var(--accent);font-size:26px;font-variant-numeric:tabular-nums}
+.small{font-size:12px}
+button{border-radius:10px;letter-spacing:.3px;transition:transform .15s,box-shadow .15s,background .2s}
+button:not(:disabled):hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.2)}
+button:not(:disabled):active{transform:translateY(0);box-shadow:none}
+button:focus-visible,input:focus-visible+.slider,.dropdown a:focus-visible{outline:3px solid rgba(25,118,210,.5);outline-offset:2px}
+.settings-btn:hover,.back-btn:hover{transform:none;box-shadow:var(--shadow)}
+.card>button.btn[onclick="openSchedules()"]{padding:15px 18px;font-size:16px;background:linear-gradient(135deg,#1976d2,#7b1fa2);border-radius:12px}
+.dropdown{border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.22)}
+.set-card{border-radius:14px}
+.set-card.active-set{background:linear-gradient(90deg,rgba(56,142,60,.10),transparent 60%)}
+th{font-size:13px;color:var(--txt-muted)}
+input:focus,select:focus{outline:none;border-color:#1976d2;box-shadow:0 0 0 3px rgba(25,118,210,.2)}
+@media(max-width:480px){body{padding:10px}.card{padding:16px}.value{font-size:22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none !important}}
 </style>
 </head>
 <body>
