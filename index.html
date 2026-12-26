@@ -624,24 +624,5 @@ setInterval(updateNextEvent,30000);window.addEventListener('load',async()=>{if(l
 <script>
 function date12(d){return String(d).replace(/ (\d\d):(\d\d:\d\d)$/,function(x,h,r){return ' '+(h%12||12)+':'+r+(h<12?' AM':' PM');});}
 function to12(t){var p=String(t).split(':'),h=Number(p[0]);return (h%12||12)+':'+p[1]+(h<12?' AM':' PM');}
-function ampmPickers(){
-var P=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');
-function pad(n){return ('0'+n).slice(-2);}
-document.querySelectorAll('input[type=time]').forEach(function(i){
-var w=document.createElement('div');w.style.cssText='display:flex;gap:8px;width:100%';
-function sel(list){var s=document.createElement('select');s.style.cssText='flex:1;min-width:0;margin:0;padding:12px;border-radius:8px';s.required=i.required;list.forEach(function(v){s.add(new Option(v[0],v[1]));});w.appendChild(s);return s;}
-var hs=[['Hour','']],ms=[['Min','']];
-for(var h=0;h<12;h++)hs.push([h||12,h]);
-for(var m=0;m<60;m++)ms.push([pad(m),m]);
-var H=sel(hs),M=sel(ms),A=sel([['AM',0],['PM',12]]);
-function show(v){var p=v?v.split(':'):null;H.value=p?String(p[0]%12):'';M.value=p?String(Number(p[1])):'';A.value=p&&p[0]>=12?'12':'0';}
-var start=P.get.call(i);
-i.type='hidden';
-Object.defineProperty(i,'value',{get:function(){return P.get.call(i);},set:function(v){P.set.call(i,v);show(v);}});
-w.onchange=function(){P.set.call(i,H.value!==''&&M.value!==''?pad(Number(H.value)+Number(A.value))+':'+pad(M.value):'');};
-i.parentNode.insertBefore(w,i);show(start);
-});
-}
-ampmPickers();
 </script>
 </body></html>
